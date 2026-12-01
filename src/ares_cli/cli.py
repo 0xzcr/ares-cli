@@ -59,15 +59,25 @@ def cmd_status():
 def main():
     require_macos()
 
+    usage = (
+        "Usage: ares {init|run|stop|status}\n"
+        "  init    pick a use-case, model and quantization, then download it\n"
+        "  run     start the mlx_lm server(s) and open the live dashboard\n"
+        "  stop    stop every server ares started\n"
+        "  status  one-shot status check"
+    )
     if len(sys.argv) < 2:
-        print("Usage: ares {init|run|stop|status}")
+        print(usage)
         sys.exit(1)
+    if sys.argv[1] in ("-h", "--help", "help"):
+        print(usage)
+        return
 
     dispatch = {"init": cmd_init, "run": cmd_run, "stop": cmd_stop, "status": cmd_status}
     cmd = sys.argv[1]
     if cmd not in dispatch:
         print(f"Unknown command: {cmd}")
-        print("Usage: ares {init|run|stop|status}")
+        print(usage)
         sys.exit(1)
     dispatch[cmd]()
 

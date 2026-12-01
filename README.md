@@ -28,6 +28,13 @@ ares stop      # stops everything, cleans up
 ares status    # one-shot status check
 ```
 
+## Test
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -e . pytest
+.venv/bin/python -m pytest -q      # log parsing for the tokens/sec readout
+```
+
 ## Layout
 
 ```
