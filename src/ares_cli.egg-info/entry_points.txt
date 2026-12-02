@@ -1,2 +1,0 @@
-[console_scripts]
-ares = ares_cli.cli:main
